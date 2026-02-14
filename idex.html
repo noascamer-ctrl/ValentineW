@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ჩემი სიყვარული ❤️</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff4d6d, #ff9aa2);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* intro */
+#intro {
+    position: fixed; top:0; left:0; width:100vw; height:100vh;
+    background: linear-gradient(135deg, #ff4d6d, #ff9aa2);
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    z-index:9999;
+}
+#intro img {
+    width:200px; animation:bounce 2s infinite; margin-bottom:20px;
+}
+@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+#intro p { font-size:20px; margin-bottom:20px; }
+#intro button {
+    background:white; color:#ff4d6d; border:none; padding:12px 25px;
+    border-radius:30px; font-size:16px; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+#intro button:hover { background:#ffe0e9; }
+
+/* მთავარი ნაწილი */
+.container { display:none; padding:25px 15px; }
+p { font-size:17px; line-height:1.7; }
+.photo {
+    width:220px; height:220px; border-radius:50%;
+    object-fit:cover; border:6px solid white;
+    box-shadow:0 0 25px rgba(255,255,255,0.6); margin:20px 0;
+}
+.header-photo {
+    width:240px; height:240px; border-radius:50%;
+    object-fit:cover; border:6px solid white;
+    box-shadow:0 0 25px rgba(255,255,255,0.6); margin:20px 0;
+}
+.section { margin:25px 0; }
+iframe {
+    width:100%; max-width:360px; height:200px; border-radius:15px;
+    border:none; box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+.read-btn {
+    background:white; color:#ff4d6d; border:none;
+    padding:12px 25px; border-radius:30px; font-size:16px;
+    cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.2); margin:15px 0;
+}
+.read-btn:hover { background:#ffe0e9; }
+#loveText {
+    display:none; margin-top:20px; background:rgba(255,255,255,0.15);
+    padding:20px; border-radius:15px; line-height:1.8;
+    text-align:left; max-width:90%; margin:auto; font-size:18px;
+    color:#fff0f5; box-shadow:0 0 20px rgba(255,182,193,0.5);
+}
+#loveText p span { display:block; margin:8px 0; font-weight:500; }
+.footer { margin-top:30px; font-size:15px; opacity:0.9; }
+
+/* გულები */
+.heart {
+    position: fixed;
+    font-size: 24px;
+    bottom: -30px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 999;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div id="intro">
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnZpbGwzc3VoY2VpemMybmdocnpnZjlrYXVqYjBsb3F3MHdkNjhyZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qhnFbhz60y8d0Y87jy/giphy.gif" alt="დათუნია">
+    <p>მზად ხარ ნახო შემდეგი საჩუქარი პატარა ქალბატონო? ❤️‍🔥</p>
+    <button onclick="startValentine()">შემდეგ</button>
+</div>
+
+<!-- მთავარი კონტეინერი -->
+<div class="container">
+    <img class="header-photo" src="https://i.ibb.co/wZvQznps/love-header.jpg" alt="ჩემი სიყვარული">
+    <p>შენ ჩემი ყველაზე ლამაზი გრძნობა ხარ ❤️ 2 თვე და  15დღე გავიდა 🫂❤️‍🔥</p>
+
+    
+    <!-- 🎬 ვიდეოები -->
+    <div class="section">
+        <p>🎬 Me And My Princess</p>
+        <iframe src="https://streamable.com/e/glz30r" allowfullscreen></iframe>
+    </div>
+    <div class="section">
+        <p>🎬 My Baby
+        </p>
+        <iframe src="https://streamable.com/e/ou1yws" allowfullscreen></iframe>
+    </div>
+    <div class="section">
+        <p>🎬 My World </p>
+        <iframe src="https://streamable.com/e/g6i56r" allowfullscreen></iframe>
+    </div>
+
+    <!-- მუსიკა -->
+    <div class="section">
+        <p>🎵 ჩვენი მუსიკა</p>
+        <audio controls autoplay loop>
+            <source src="https://www.dropbox.com/scl/fi/1f1pnn66whqo44whlnukb/trustme-i-love-her.mp3?rlkey=7fzld8c2py1uih9hc17phmdqs&dl=1" type="audio/mpeg">
+            თქვენი ბრაუზერი ვერ უჭერს მხარს აუდიოს.
+        </audio>
+        <p style="font-size:13px;color:#ffe0e9;">
+    </div>
+
+    <!-- ტექსტის ღილაკი -->
+    <button class="read-btn" onclick="toggleLoveText()">დააჭირე და წაიკითხე 💌</button>
+
+    <div id="loveText">
+        <p>
+            <span>ჩემო პრინცესავ ❤️‍🔥</span>
+            <span>ჩემო პატარავ❤️‍🔥</span>
+            <span>ჩემო სიყვარულო❤️‍🔥</span>
+            <span>ჩემო ცხოვრება❤️‍🔥</span>
+            <span>ჩემო სიცოცხლე❤️‍🔥</span>
+            <span>ჩემო ბედნერებავ❤️‍🔥</span>
+            <span>ჩემო გულო</span>
+            <span>❤️‍🔥მიყვარხარ, შენ ხარ ის ადამიანი, რომელიც ჩემთვის ყოველი დღე შენით იწყება და შენით მთავრდება❤️‍🔥.</span>
+            <span>ყველაზე❤️‍🔥 მეტად მიყვარხარ, ყველაზე მეტად მიყვარს შენი ყველაფერი რაც გაგაჩნია❤️‍🔥.</span>
+            <span>❤️‍🔥მიყვარხარ ჩემო ლამაზთვალება გოგონა.❤️‍🔥</span>
+            <span>❤️‍🔥ყველაზე და ყველაფერზე მეტად მიყვარხარ, ჩემო პრინცესა 💖</span>
+            <span>❤️‍🔥შენ ხარ ჩემი სინათლე, ჩემი ღიმილი და ჩემი ყველაზე დიდი ბედნიერება.</span>
+            <span>❤️‍🔥მიყვარხარ ყველაზე მეტად მიყვარს შენი უეცარი გაბრაზება შენი უეცარი ეჭვიანობა შენი ველურული საქციელები მიყვარს შენი ის საქციელი რომ ნერვებს მიშლი მიყვარს შენი შავი თმები შენი სახე თვალები რომელიც მე მიყურებს მიყვარხარ ჩემო ფერიავ 🫂❤️‍🔥</span>
+        </p>
+    </div>
+
+    <div class="footer">შენი ❤️</div>
+</div>
+
+<script>
+// გულების ანიმაცია
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 500);
+
+// ტექსტის ღილაკი
+function toggleLoveText() {
+    const text = document.getElementById("loveText");
+    text.style.display = (text.style.display === "none") ? "block" : "none";
+}
+
+// intro-> მთავარი
+function startValentine() {
+    document.getElementById('intro').style.display = 'none';
+    document.querySelector('.container').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
